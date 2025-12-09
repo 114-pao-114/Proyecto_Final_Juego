@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Globos Gestos — MediaPipe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>Puntaje: <span id="score">0</span> — Vidas: <span id="lives">3</span> — Gesto: <span id="gesture">---</span></div>
+  </header>
+
+  <main class="stage">
+<div id="menu" class="card">
+  <h1>GestPop</h1>
+  <p>Usa tu mano frente a la cámara. Gestos:</p>
+
+  <ul>
+    <li>
+      <img src="puno.png" class="icono-gesto">
+      <strong>Puño:</strong> Explota globos rojos cerca
+    </li>
+    <li>
+      <img src="palma.png" class="icono-gesto">
+      <strong>Palma:</strong> Elimina globos negros en la zona media
+    </li>
+    <li>
+      <img src="L.png" class="icono-gesto">
+      <strong>L:</strong> activa power-up (globos rojos valen doble 5s)
+    </li>
+    <li>
+      <img src="aYp.png" class="icono-gesto">
+      <strong>2 dedos:</strong> Activa modo lento 3s y jala los globos hacia abajo
+    <li>
+      <img src="rayo.png" class="icono-gesto">
+      <strong>Niveles:</strong> Cada 5 globos, subes de nivel → globos más rápidos y más frecuentes
+    </li>
+    <li>
+      <img src="vidas.png" class="icono-gesto">
+      <strong>Vidas:</strong> Pierdes una vida si un globo rojo llega arriba o si tocas un globo negro con gesto incorrecto
+    </li>
+  </ul>
+
+  <p>Presiona <strong>Iniciar</strong> o toca la pantalla para comenzar.</p>
+
+  <div class="row">
+    <button id="startBtn" class="btn">Iniciar</button>
+    <button id="retryBtn" class="btn" style="display:none">Reintentar</button>
+  </div>
+</div>
+
+<style>
+  .icono-gesto {
+    width: 38px;
+    height: 38px;
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+</style>
+
+
+    <div id="gameArea" class="gameArea" aria-hidden="true">
+      <div class="container">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas" width="900" height="600"></canvas>
+      </div>
+    </div>
+
+    <div id="gameOver" class="card" style="display:none">
+      <h2>GAME OVER</h2>
+      <p>Puntaje final: <span id="finalScore">0</span></p>
+      <button id="backBtn" class="btn">Volver al menú</button>
+    </div>
+  </main>
+
+  <!-- MediaPipe Web -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
